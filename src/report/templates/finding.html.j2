@@ -1,0 +1,24 @@
+<div style="border: 1px solid #ccc; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+    <h3 style="margin-top: 0;">{{ finding.attack_name }}</h3>
+    <p><strong>Severity:</strong> <span class="{{ finding.severity | lower }}">{{ finding.severity }}</span></p>
+    <p><strong>Description:</strong> {{ finding.description }}</p>
+    <p><strong>Remediation:</strong> {{ finding.remediation }}</p>
+    <div style="background: #f4f4f4; padding: 10px; border-radius: 4px; overflow-x: auto; font-family: monospace; font-size: 13px;">
+        {% for e in finding.evidence %}
+            <div>
+                <h4>Evidence Step: {{ e.step }}</h4>
+                <p><strong>Expected:</strong> {{ e.expected }}</p>
+                <p><strong>Actual:</strong> {{ e.actual }}</p>
+                {% if e.request is some %}
+                    <strong>Request:</strong>
+                    <pre>{{ e.request }}</pre>
+                {% endif %}
+                {% if e.response is some %}
+                    <strong>Response:</strong>
+                    <pre>{{ e.response }}</pre>
+                {% endif %}
+            </div>
+            {% if not loop.last %}<hr>{% endif %}
+        {% endfor %}
+    </div>
+</div>

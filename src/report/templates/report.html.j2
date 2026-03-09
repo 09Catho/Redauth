@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redauth Vulnerability Report</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 20px; color: #333; }
+h1, h2 { border-bottom: 2px solid #eaeaea; padding-bottom: 5px; }
+.summary-box { background-color: #f9f9f9; padding: 20px; border-radius: 5px; margin-bottom: 20px; }
+.critical { color: #d9534f; font-weight: bold; }
+.high { color: #f0ad4e; font-weight: bold; }
+.medium { color: #f0ad4e; font-weight: bold; }
+.low { color: #5bc0de; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Redauth Vulnerability Report - {{ report.target }}</h1>
+<div class="summary-box">
+<p><strong>Tested At:</strong> {{ report.tested_at }}</p>
+<p><strong>Total Attacks Evaluated:</strong> {{ report.total_attacks }}</p>
+<p><strong>Vulnerable Configurations:</strong> {{ report.vulnerable }}</p>
+<p><strong>Security Score:</strong> {{ report.score }} / 100</p>
+<ul>
+    <li class="critical">Critical: {{ report.summary.critical }}</li>
+    <li class="high">High: {{ report.summary.high }}</li>
+    <li class="medium">Medium: {{ report.summary.medium }}</li>
+    <li class="low">Low: {{ report.summary.low }}</li>
+</ul>
+</div>
+
+<h2>Findings</h2>
+{% for finding in report.findings %}
+    {% include "finding" %}
+{% else %}
+    <p>No vulnerabilities were found across the enabled attack suite.</p>
+{% endfor %}
+</body>
+</html>
